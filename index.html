@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berry Books 🍓📚</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff5fa;
+    color: #43243a;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #ff5c9a, #c94cff);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cart-button {
+    background: white;
+    color: #d83d87;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    min-height: 420px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 8%;
+    background: linear-gradient(120deg, #ffe0ef, #f3ddff);
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #c52d78;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    background: #e94191;
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    transform: scale(1.06);
+    background: #c92877;
+}
+
+.hero-books {
+    font-size: 150px;
+}
+
+/* SEARCH */
+.search-area {
+    text-align: center;
+    padding: 35px 10%;
+}
+
+.search-area input {
+    width: 70%;
+    max-width: 600px;
+    padding: 15px 20px;
+    border: 2px solid #f19ac2;
+    border-radius: 30px;
+    outline: none;
+    font-size: 16px;
+}
+
+/* SHOP */
+.shop {
+    padding: 20px 7% 70px;
+}
+
+.shop h2 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+    color: #c52d78;
+}
+
+.categories {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    border: none;
+    padding: 10px 18px;
+    margin: 5px;
+    border-radius: 20px;
+    background: #ffd2e7;
+    color: #8c2458;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #e94191;
+    color: white;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.book {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 5px 20px rgba(120, 50, 100, 0.12);
+    transition: 0.3s;
+}
+
+.book:hover {
+    transform: translateY(-8px);
+}
+
+.cover {
+    height: 240px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    margin-bottom: 15px;
+}
+
+.book h3 {
+    margin-bottom: 8px;
+}
+
+.author {
+    color: #977184;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #e33382;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.add {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 20px;
+    background: #e94191;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add:hover {
+    background: #bd246c;
+}
+
+/* CART */
+.cart {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    width: 390px;
+    max-width: 95%;
+    height: 100vh;
+    background: white;
+    z-index: 200;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+    padding: 25px;
+    transition: 0.4s;
+    overflow-y: auto;
+}
+
+.cart.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-cart {
+    border: none;
+    background: #ffe0ef;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.cart-item button {
+    border: none;
+    background: #ffd3e5;
+    border-radius: 5px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 25px 0;
+    color: #c52d78;
+}
+
+.checkout {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    background: #c94cff;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #3d2135;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-books {
+        font-size: 100px;
+        margin-top: 20px;
+    }
+
+    .search-area input {
+        width: 95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍓 Berry Books</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Books</a>
+        <button class="cart-button" onclick="openCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Find Your Next Favorite Book 📚</h1>
+        <p>
+            Discover magical stories, exciting adventures,
+            romance, mystery and amazing books all in one place! 💖
+        </p>
+
+        <button class="shop-btn" onclick="document.getElementById('shop').scrollIntoView()">
+            Shop Books ✨
+        </button>
+    </div>
+
+    <div class="hero-books">
+        📚🍓📖
+    </div>
+</section>
+
+<section class="search-area">
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search for a book or author..."
+        onkeyup="searchBooks()"
+    >
+</section>
+
+<section class="shop" id="shop">
+
+    <h2>✨ Our Book Collection ✨</h2>
+
+    <div class="categories">
+        <button onclick="filterBooks('all')">All</button>
+        <button onclick="filterBooks('fantasy')">Fantasy 🧚</button>
+        <button onclick="filterBooks('romance')">Romance 💕</button>
+        <button onclick="filterBooks('mystery')">Mystery 🔎</button>
+        <button onclick="filterBooks('adventure')">Adventure 🌎</button>
+    </div>
+
+    <div class="books" id="books"></div>
+
+</section>
+
+<!-- CART -->
+<div class="cart" id="cart">
+
+    <div class="cart-header">
+        <h2>🛒 Your Cart</h2>
+        <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems">
+        <p>Your cart is empty 🥹</p>
+    </div>
+
+    <div class="total">
+        Total: $<span id="total">0.00</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        💳 Checkout
+    </button>
+
+</div>
+
+<footer>
+    <h2>🍓 Berry Books 📚</h2>
+    <p>Your happy place for amazing books 💖</p>
+    <p>© 2026 Berry Books. Made with 🥰</p>
+</footer>
+
+<script>
+
+const books = [
+
+    {
+        id: 1,
+        title: "The Enchanted Forest",
+        author: "Luna Rose",
+        price: 12.99,
+        category: "fantasy",
+        emoji: "🧚",
+        color: "#d9c2ff"
+    },
+
+    {
+        id: 2,
+        title: "Love in Paris",
+        author: "Emma Blake",
+        price: 10.99,
+        category: "romance",
+        emoji: "💕",
+        color: "#ffc2d9"
+    },
+
+    {
+        id: 3,
+        title: "The Secret Door",
+        author: "Alex Knight",
+        price: 14.50,
+        category: "mystery",
+        emoji: "🔎",
+        color: "#c7d8ff"
+    },
+
+    {
+        id: 4,
+        title: "Around the World",
+        author: "Jack Wilson",
+        price: 15.99,
+        category: "adventure",
+        emoji: "🌎",
+        color: "#bff0d0"
+    },
+
+    {
+        id: 5,
+        title: "Moonlight Magic",
+        author: "Sophie Star",
+        price: 13.99,
+        category: "fantasy",
+        emoji: "🌙",
+        color: "#d7c5ff"
+    },
+
+    {
+        id: 6,
+        title: "Forever Yours",
+        author: "Mia Carter",
+        price: 11.50,
+        category: "romance",
+        emoji: "💗",
+        color: "#ffcade"
+    },
+
+    {
+        id: 7,
+        title: "Mystery at Midnight",
+        author: "Daniel Fox",
+        price: 16.99,
+        category: "mystery",
+        emoji: "🕵️",
+        color: "#c8d4e8"
+    },
+
+    {
+        id: 8,
+        title: "Lost Island",
+        author: "Ryan Storm",
+        price: 13.50,
+        category: "adventure",
+        emoji: "🏝️",
+        color: "#b9eadc"
+    }
+
+];
+
+let cart = [];
+
+const booksContainer = document.getElementById("books");
+
+function displayBooks(bookList) {
+
+    booksContainer.innerHTML = "";
+
+    if (bookList.length === 0) {
+        booksContainer.innerHTML =
+            "<h2>😢 No books found!</h2>";
+        return;
+    }
+
+    bookList.forEach(book => {
+
+        const card = document.createElement("div");
+
+        card.className = "book";
+
+        card.innerHTML = `
+
+            <div class="cover"
+                 style="background:${book.color}">
+                ${book.emoji}
+            </div>
+
+            <h3>${book.title}</h3>
+
+            <p class="author">
+                by ${book.author}
+            </p>
+
+            <p class="price">
+                $${book.price.toFixed(2)}
+            </p>
+
+            <button class="add"
+                    onclick="addToCart(${book.id})">
+                🛒 Add to Cart
+            </button>
+
+        `;
+
+        booksContainer.appendChild(card);
+    });
+}
+
+function addToCart(id) {
+
+    const book = books.find(b => b.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...book,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    alert(`🍓 "${book.title}" was added to your cart!`);
+}
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            "<p>Your cart is empty 🥹</p>";
+
+    }
+
+    cart.forEach(item => {
+
+        total += item.price * item.quantity;
+
+        count += item.quantity;
+
+        const div = document.createElement("div");
+
+        div.className = "cart-item";
+
+        div.innerHTML = `
+
+            <div>
+                <strong>${item.emoji} ${item.title}</strong>
+                <br>
+                $${item.price.toFixed(2)}
+                × ${item.quantity}
+            </div>
+
+            <div>
+                <button onclick="changeQuantity(${item.id}, -1)">
+                    −
+                </button>
+
+                <button onclick="changeQuantity(${item.id}, 1)">
+                    +
+                </button>
+
+                <button onclick="removeItem(${item.id})">
+                    🗑️
+                </button>
+            </div>
+        `;
+
+        cartItems.appendChild(div);
+
+    });
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    document.getElementById("cartCount").textContent =
+        count;
+}
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(item => item.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== id);
+    }
+
+    updateCart();
+}
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    updateCart();
+}
+
+function openCart() {
+
+    document.getElementById("cart")
+        .classList.add("open");
+}
+
+function closeCart() {
+
+    document.getElementById("cart")
+        .classList.remove("open");
+}
+
+function searchBooks() {
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    const filtered = books.filter(book =>
+        book.title.toLowerCase().includes(search) ||
+        book.author.toLowerCase().includes(search)
+    );
+
+    displayBooks(filtered);
+}
+
+function filterBooks(category) {
+
+    if (category === "all") {
+
+        displayBooks(books);
+
+    } else {
+
+        const filtered =
+            books.filter(book =>
+                book.category === category
+            );
+
+        displayBooks(filtered);
+    }
+}
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("🥹 Your cart is empty! Add some books first.");
+
+        return;
+    }
+
+    let total = cart.reduce(
+        (sum, item) =>
+        sum + item.price * item.quantity,
+        0
+    );
+
+    alert(
+        `🎉 Thank you for shopping at Berry Books! 🍓📚\n\n` +
+        `Your total is $${total.toFixed(2)}.\n\n` +
+        `Your books are ready to be ordered! 💖`
+    );
+
+    cart = [];
+
+    updateCart();
+
+    closeCart();
+}
+
+// Load books when page starts
+displayBooks(books);
+
+</script>
+
+</body>
+</html>
